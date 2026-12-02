@@ -178,6 +178,11 @@ class SiteAyarlari extends Page
                             ->minValue(0)
                             ->required()
                             ->helperText('Panelde bu adet ve altı sarı gösterilir. Raftaki stok bu eşiğe inince ya da bitince soldaki adrese uyarı gider.'),
+
+                        Toggle::make('sozlesme_epostasi')
+                            ->label('Sözleşme belgelerini müşteriye e-postayla gönder')
+                            ->helperText('Açıkken ödeme onaylanınca Ön Bilgilendirme Formu ve Mesafeli Satış Sözleşmesi müşteriye ayrı bir e-postayla gider. Kapalıyken yalnızca sipariş onayı gider.')
+                            ->columnSpanFull(),
                     ]),
 
                 Section::make('Satıcı bilgileri')

@@ -58,6 +58,9 @@ return [
     // Yeni siparis bildiriminin gidecegi magaza adresi (bos ise gonderilmez)
     'siparis_bildirim_epostasi' => env('SHOP_SIPARIS_BILDIRIM', ''),
 
+    // Sozlesme belgeleri musteriye e-postayla gonderilsin mi (panelden acilir; varsayilan kapali)
+    'sozlesme_epostasi' => (bool) env('SHOP_SOZLESME_EPOSTASI', false),
+
     // Stok
     'dusuk_stok_esigi' => (int) env('SHOP_DUSUK_STOK_ESIGI', 3),
 

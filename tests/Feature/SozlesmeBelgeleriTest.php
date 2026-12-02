@@ -26,6 +26,7 @@ class SozlesmeBelgeleriTest extends TestCase
         parent::setUp();
 
         Mail::fake();
+        config(['shop.sozlesme_epostasi' => true]);
 
         $this->onBilgi = LegalDocument::publish('on-bilgilendirme', 'Ön Bilgilendirme Formu', '<p>ON BILGI METNI v1</p>');
         $this->sozlesme = LegalDocument::publish('mesafeli-satis', 'Mesafeli Satış Sözleşmesi', '<p>SOZLESME METNI v1</p>');
@@ -111,6 +112,26 @@ class SozlesmeBelgeleriTest extends TestCase
             return str_contains($govde, 'SOZLESME METNI v1')
                 && ! str_contains($govde, 'SOZLESME METNI v2');
         });
+    }
+
+    public function test_ayar_kapaliyken_sozlesme_epostasi_gitmez_siparis_onayi_gider(): void
+    {
+        config(['shop.sozlesme_epostasi' => false]);
+
+        $this->post('/odeme', $this->form());
+        $order = Order::firstOrFail();
+        app(OrderPayments::class)->markPaid($order);
+
+        Mail::assertNotSent(SozlesmeBelgeleri::class);
+        Mail::assertSent(\App\Mail\OrderPlaced::class, fn ($m) => $m->hasTo('ayse@example.test'));
+        $this->assertNull($order->fresh()->contract_sent_at);
+    }
+
+    public function test_varsayilan_olarak_sozlesme_epostasi_kapali(): void
+    {
+        $ayar = require base_path('config/shop.php');
+
+        $this->assertFalse($ayar['sozlesme_epostasi']);
     }
 
     public function test_sozlesme_magazaya_kopyalanmaz(): void

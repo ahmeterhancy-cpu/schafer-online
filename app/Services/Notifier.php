@@ -61,6 +61,11 @@ class Notifier
      */
     public function contractDocuments(Order $order): bool
     {
+        // Mağaza istemedi (2026-12-02); panelden "Sözleşme belgelerini e-postayla gönder" ile açılır
+        if (! config('shop.sozlesme_epostasi')) {
+            return false;
+        }
+
         if (! $order->contract_version && ! $order->preinfo_version) {
             return false; // onaylanmış metin yok (eski / test siparişi)
         }
